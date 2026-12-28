@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Portfolio Farid{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/home.css') }}">
+{% endblock %}
+
+{% block body %}
+    <main class="hero">
+        <div class="hero__content">
+            <p class="hero__eyebrow">Étudiant en BTS SIO</p>
+            <h1 class="hero__title">Étudiant en BTS SIO</h1>
+            <p class="hero__description">
+                Passionné par l'informatique et la conception logicielle, je suis actuellement étudiant en BTS SIO.
+                J'aime comprendre comment les systèmes fonctionnent en profondeur et transformer des idées en applications concrètes et utiles.
+                Curieux, rigoureux et toujours prêt à relever de nouveaux défis techniques, je souhaite poursuivre mon parcours en école d'ingénieur pour consolider mes bases en algorithmique et en architecture logicielle.
+            </p>
+
+            <div class="hero__actions">
+                <a class="button button--primary" href="{{ path('app_home') }}">Explorer mes projets</a>
+                <a class="button button--secondary" href="{{ asset('files/CV RAKEM Farid.pdf') }}" download>Télécharger mon CV</a>
+            </div>
+
+            <div class="hero__footer">
+                <div class="hero__socials" aria-label="Réseaux sociaux">
+                    <a class="social-link" href="https://www.linkedin.com/in/frakem/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        {{ ux_icon('bi:linkedin') }}
+                    </a>
+                    <a class="social-link" href="https://github.com/Ritextar-Far" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                        {{ ux_icon('bi:github') }}
+                    </a>
+                </div>
+                <a class="hero__email" href="mailto:lju.faridrakem@gmail.com">lju.faridrakem@gmail.com</a>
+            </div>
+        </div>
+    </main>
+{% endblock %}

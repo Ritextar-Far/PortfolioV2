@@ -1,3 +1,115 @@
+:root {
+    --navy: #07111f;
+    --navy-light: #0d1b2e;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-light: #7dd3fc;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    background-color: skyblue;
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    padding-top: 76px;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    background: var(--navy);
+}
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    width: 100%;
+    min-height: 76px;
+    padding: 14px clamp(24px, 5vw, 72px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    background: rgba(7, 17, 31, 0.72);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    box-shadow: 0 8px 24px rgba(2, 8, 23, 0.08);
+    backdrop-filter: blur(16px);
+}
+
+.navbar__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text);
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    font-weight: 750;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+}
+
+.navbar__brand svg {
+    width: 28px;
+    height: 28px;
+    color: var(--accent);
+}
+
+.navbar__links {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    list-style: none;
+}
+
+.navbar__link {
+    display: block;
+    padding: 9px 12px;
+    color: #aebbd0;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: color 160ms ease, background-color 160ms ease;
+}
+
+.navbar__link:hover,
+.navbar__link:focus-visible,
+.navbar__link--active {
+    color: var(--text);
+    background: rgba(56, 189, 248, 0.12);
+    outline: none;
+}
+
+.navbar__link--active {
+    color: var(--accent-light);
+}
+
+@media (max-width: 900px) {
+    body {
+        padding-top: 124px;
+    }
+
+    .navbar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .navbar__links {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 4px;
+    }
+
+    .navbar__link {
+        white-space: nowrap;
+    }
 }
