@@ -11,7 +11,7 @@
     <main class="hero">
         <div class="hero__content">
             <p class="hero__eyebrow">Étudiant en BTS SIO</p>
-            <h1 class="hero__title">Étudiant en BTS SIO</h1>
+            <h1 class="hero__title">RAKEM Farid</h1>
             <p class="hero__description">
                 Passionné par l'informatique et la conception logicielle, je suis actuellement étudiant en BTS SIO.
                 J'aime comprendre comment les systèmes fonctionnent en profondeur et transformer des idées en applications concrètes et utiles.
@@ -19,7 +19,7 @@
             </p>
 
             <div class="hero__actions">
-                <a class="button button--primary" href="{{ path('app_home') }}">Explorer mes projets</a>
+                <a class="button button--primary" href="#projects">Explorer mes projets</a>
                 <a class="button button--secondary" href="{{ asset('files/CV RAKEM Farid.pdf') }}" download>Télécharger mon CV</a>
             </div>
 
@@ -36,4 +36,43 @@
             </div>
         </div>
     </main>
+    <section class="projects" id="projects">
+        <h2>Mes derniers projets</h2>
+        <div class="projects__grid">
+            {% include 'home/_cardProjets.html.twig' with {'projets': projets} %}
+        </div>
+
+        <div class="projects__action">
+            <a class="button button--primary" href="{{ path('app_projects') }}">Plus de projets</a>
+        </div>
+    </section>
+    <section class="competence" id="competences">
+        <h2>Mes compétences</h2>
+        <div class="competences__grid">
+            {% include 'home/_cardTechnologie.html.twig' with {'technologies': technologies} %}
+        </div>
+    </section>
+    <section class="formation" aria-labelledby="formation-title">
+        <div class="formation__heading">
+            <p class="section__eyebrow">Études</p>
+            <h2 id="formation-title">Mon parcours</h2>
+        </div>
+
+        <div class="formation__timeline">
+            <article class="formation-card">
+                <div class="formation-card__content">
+                    <p class="formation-card__period">2025 - 2027</p>
+                    <h3>BTS SIO</h3>
+                    <p class="formation-card__school">Lycée Saint-Vincent</p>
+                    <p class="formation-card__description">
+                        Formation en services informatiques aux organisations, orientée vers le développement, l'administration des systèmes et la gestion de projets.
+                    </p>
+                </div>
+
+                <div class="formation-card__media">
+                    <img src="{{ asset('files/lycee_saint_vincent.jpg') }}" alt="Lycée Saint-Vincent">
+                </div>
+            </article>
+        </div>
+    </section>
 {% endblock %}

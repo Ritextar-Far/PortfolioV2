@@ -1,0 +1,15 @@
+{% for projet in projets %}
+    <div class="card">
+        <img src="{{ projet.image }}" class="card-img-top" alt="{{ projet.titre }}">
+        <div class="card-body">
+            <h5 class="card-title">{{ projet.titre }}</h5>
+            <p class="card-text">{{ projet.description }}</p>
+            <p class="card-text">
+                {% for technologie in projet.technologie %}
+                    <span class="badge bg-secondary">{{ technologie.nom }}</span>
+                {% endfor %}
+            </p>
+            <a href="{{ projet.lien }}" class="button button--project" target="_blank" rel="noopener noreferrer">Voir le projet</a>
+        </div>
+    </div>
+{% endfor %}

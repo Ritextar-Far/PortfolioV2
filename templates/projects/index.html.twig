@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Projets - Portfolio Farid{% endblock %}
+
+{% block navbar %}
+    <nav class="navbar" aria-label="Navigation principale">
+                <a class="navbar__brand" href="{{ path('app_home') }}">
+                    {{ ux_icon('bi:code-slash') }}
+                    <span>RAKEM Farid</span>
+                </a>
+
+                <ul class="navbar__links">
+                    <li><a class="navbar__link{% if app.request.attributes.get('_route') == 'app_home' %} navbar__link--active{% endif %}" href="{{ path('app_home') }}">Accueil</a></li>
+                    <li><a class="navbar__link{% if app.request.attributes.get('_route') == 'app_projects' %} navbar__link--active{% endif %}" href="{{ path('app_projects') }}">Projets</a></li>
+                    <li><a class="navbar__link{% if app.request.attributes.get('_route') == 'app_admin' %} navbar__link--active{% endif %}" href="{{ path('app_home') }}">Admin</a></li>
+                    <li><a class="navbar__link navbar_contact" href="{{ path('app_home') }}">Contact</a></li>
+
+                </ul>
+            </nav>
+{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/home.css') }}">
+{% endblock %}
+
+{% block body %}
+    <main class="projects" aria-labelledby="projects-title">
+        <h1 id="projects-title">Mes projets :</h1>
+        <br>
+        <div class="projects__grid">
+            {% include 'home/_cardProjets.html.twig' with {'projets': projets} %}
+        </div>
+    </main>
+{% endblock %}
