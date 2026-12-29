@@ -34,6 +34,9 @@ class Projet
     #[ORM\Column(length: 255)]
     private ?string $Lien = null;
 
+    #[ORM\Column]
+    private ?bool $Type = null;
+
     public function __construct()
     {
         $this->Technologie = new ArrayCollection();
@@ -112,6 +115,18 @@ class Projet
     public function setLien(string $Lien): static
     {
         $this->Lien = $Lien;
+
+        return $this;
+    }
+
+    public function isType(): ?bool
+    {
+        return $this->Type;
+    }
+
+    public function setType(bool $Type): static
+    {
+        $this->Type = $Type;
 
         return $this;
     }

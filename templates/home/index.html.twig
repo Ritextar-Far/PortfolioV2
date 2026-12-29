@@ -7,6 +7,24 @@
     <link rel="stylesheet" href="{{ asset('styles/home.css') }}">
 {% endblock %}
 
+{% block navbar %}
+            <nav class="navbar" aria-label="Navigation principale">
+                <a class="navbar__brand" href="{{ path('app_home') }}">
+                    {{ ux_icon('bi:code-slash') }}
+                    <span>RAKEM Farid</span>
+                </a>
+
+                <ul class="navbar__links">
+                    <li><a class="navbar__link{% if app.request.attributes.get('_route') == 'app_home' %} navbar__link--active{% endif %}" href="{{ path('app_home') }}">Accueil</a></li>
+                    <li><a class="navbar__link{% if app.request.attributes.get('_route') == 'app_projects' %} navbar__link--active{% endif %}" href="{{ path('app_projects') }}">Projets</a></li>
+                    <li><a class="navbar__link" href="#competences">Compétences</a></li>
+                    <li><a class="navbar__link{% if app.request.attributes.get('_route') == 'app_login' %} navbar__link--active{% endif %}" href="{{ path('app_login') }}">Admin</a></li>
+                    <li><a class="navbar__link navbar_contact{% if app.request.attributes.get('_route') == 'app_contact' %} navbar__link--active{% endif %}" href="{{ path('app_contact') }}">Contact</a></li>
+
+                </ul>
+            </nav>
+        {% endblock %}
+
 {% block body %}
     <main class="hero">
         <div class="hero__content">
@@ -34,6 +52,10 @@
                 </div>
                 <a class="hero__email" href="mailto:lju.faridrakem@gmail.com">lju.faridrakem@gmail.com</a>
             </div>
+        </div>
+
+        <div class="hero__portrait">
+            <img src="{{ asset('files/Farid.jpg') }}" alt="Portrait de Farid Rakem">
         </div>
     </main>
     <section class="projects" id="projects">

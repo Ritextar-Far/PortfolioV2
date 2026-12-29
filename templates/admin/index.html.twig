@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Administration - Portfolio Farid{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/admin.css') }}">
+{% endblock %}
+
+{% block body %}
+    <main class="admin-page">
+        <section class="admin-page__content">
+            <p class="section__eyebrow">Back-office</p>
+            <h1>Administration</h1>
+            <p>Vous êtes connecté en tant que {{ app.user.userIdentifier }}.</p>
+
+            <div class="admin-page__actions">
+                <nav class="admin-page__menu" aria-label="Navigation du back-office">
+                    <a class="button button--admin-menu" href="{{ path('app_admin_contact') }}">Messages de contact</a>
+                    <a class="button button--admin-menu" href="{{ path('app_projects') }}">Projets</a>
+                    <a class="button button--admin-menu" href="{{ path('app_home') }}#competences">Technologies</a>
+                </nav>
+
+                <a class="button button--logout" href="{{ path('app_logout') }}">Se déconnecter</a>
+            </div>
+        </section>
+    </main>
+{% endblock %}

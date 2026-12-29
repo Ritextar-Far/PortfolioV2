@@ -33,6 +33,7 @@ class ProjetFixtures extends Fixture
                 'description' => 'Création de mon portfolio avec présentation de mon parcours, mes compétences et mes projets.',
                 'image' => 'images/projets/portfolio.png',
                 'lien' => 'https://github.com/Ritextar-Far/Portfolio',
+                'type' => true,
                 'technologies' => ['symfony', 'php', 'javascript', 'html', 'css'],
             ],
             [
@@ -40,6 +41,7 @@ class ProjetFixtures extends Fixture
                 'description' => 'Application web permettant de gérer des données et d’administrer facilement les informations associées.',
                 'image' => 'images/projets/application.png',
                 'lien' => 'https://github.com/Ritextar-Far',
+                'type' => false,
                 'technologies' => ['symfony', 'php', 'mysql', 'bootstrap'],
             ],
             [
@@ -47,6 +49,7 @@ class ProjetFixtures extends Fixture
                 'description' => 'Site vitrine moderne, responsive et adapté aux ordinateurs, tablettes et téléphones.',
                 'image' => 'images/projets/site-vitrine.png',
                 'lien' => 'https://github.com/Ritextar-Far',
+                'type' => true,
                 'technologies' => ['html', 'css', 'javascript', 'bootstrap'],
             ],
         ];
@@ -57,6 +60,7 @@ class ProjetFixtures extends Fixture
             $projet->setDescription($data['description']);
             $projet->setImage($data['image']);
             $projet->setLien($data['lien']);
+            $projet->setType($data['type']);
 
             foreach ($data['technologies'] as $reference) {
                 $projet->addTechnologie($technologies[$reference]);

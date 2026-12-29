@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Messages de contact - Administration{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/admin.css') }}">
+{% endblock %}
+
+{% block body %}
+    <main class="admin-page">
+        <section class="admin-page__content" aria-labelledby="contact-messages-title">
+            <p class="section__eyebrow">Back-office</p>
+            <h1 id="contact-messages-title">Messages de contact</h1>
+
+            {% if messages is empty %}
+                <p>Aucun message reçu.</p>
+            {% else %}
+                <div class="admin-contact__list">
+                    {% for message in messages %}
+                        <article class="admin-contact__message">
+                            <header>
+                                <h2>{{ message.prenom }} {{ message.nom }}</h2>
+                                <a href="mailto:{{ message.email }}">{{ message.email }}</a>
+                            </header>
+                            <p>{{ message.message|nl2br }}</p>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <a class="button button--secondary" href="{{ path('app_admin') }}">Retour à l’administration</a>
+        </section>
+    </main>
+{% endblock %}

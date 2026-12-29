@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion - Portfolio Farid{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/login.css') }}">
+{% endblock %}
+
+{% block body %}
+    <main class="login-page">
+        <section class="login-card" aria-labelledby="login-title">
+            <p class="login-card__eyebrow">Espace administrateur</p>
+            <h1 id="login-title">Connexion</h1>
+            <p class="login-card__description">Connectez-vous pour accéder au back-office.</p>
+
+            {% if error %}
+                <div class="login-alert" role="alert">
+                    Adresse e-mail ou mot de passe incorrect.
+                </div>
+            {% endif %}
+
+            {% if app.user %}
+                <div class="login-status">
+                    Vous êtes connecté en tant que {{ app.user.userIdentifier }},
+                    <a href="{{ logout_path() }}">se déconnecter</a>.
+                </div>
+            {% endif %}
+
+            <form class="login-form" method="post">
+                <div class="login-form__field">
+                    <label for="username">Adresse e-mail</label>
+                    <input type="email" value="{{ last_username }}" name="_username" id="username" autocomplete="email" required autofocus>
+                </div>
+
+                <div class="login-form__field">
+                    <label for="password">Mot de passe</label>
+                    <input type="password" name="_password" id="password" autocomplete="current-password" required>
+                </div>
+
+                <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
+
+                <button class="button button--primary" type="submit">Se connecter</button>
+            </form>
+        </section>
+    </main>
+{% endblock %}
