@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Technologies - Administration{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/admin.css') }}">
+{% endblock %}
+
+{% block body %}
+    <main class="admin-page">
+        <section class="admin-page__content" aria-labelledby="technologies-title">
+            <p class="section__eyebrow">Back-office</p>
+            <h1 id="technologies-title">Technologies</h1>
+
+            {% for message in app.flashes('success') %}
+                <div class="admin-alert admin-alert--success" role="status">{{ message }}</div>
+            {% endfor %}
+
+            <a class="button button--admin-menu" href="{{ path('app_admin_technologies_new') }}">Ajouter une technologie</a>
+
+            {% if technologies is empty %}
+                <p>Aucune technologie enregistrée.</p>
+            {% else %}
+                <div class="admin-technologies__grid">
+                    {% for technologie in technologies %}
+                        <article class="admin-technologies__card">
+                            <h2>{{ technologie.nom }}</h2>
+                            <p>{{ technologie.description }}</p>
+                            <div class="admin-card__actions">
+                                <a class="admin-edit-button" href="{{ path('app_admin_technologies_edit', {id: technologie.id}) }}">Modifier</a>
+
+                                <form method="post" action="{{ path('app_admin_technologies_delete', {id: technologie.id}) }}" onsubmit="return confirm('Supprimer cette technologie ?');">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('delete-technologie-' ~ technologie.id) }}">
+                                    <button class="admin-delete-button" type="submit">Supprimer</button>
+                                </form>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <a class="button button--secondary" href="{{ path('app_admin') }}">Retour à l’administration</a>
+        </section>
+    </main>
+{% endblock %}

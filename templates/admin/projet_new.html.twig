@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ is_edit|default(false) ? 'Modifier' : 'Ajouter' }} un projet - Administration{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/admin.css') }}">
+{% endblock %}
+
+{% block body %}
+    <main class="admin-page">
+        <section class="admin-page__content admin-form-page" aria-labelledby="project-form-title">
+            <p class="section__eyebrow">Back-office</p>
+            <h1 id="project-form-title">{{ is_edit|default(false) ? 'Modifier le projet' : 'Ajouter un projet' }}</h1>
+
+            {{ form_start(form, {'attr': {'class': 'admin-form'}}) }}
+                {{ form_row(form.Titre) }}
+                {{ form_row(form.Description) }}
+                {{ form_row(form.Image) }}
+                {{ form_row(form.Lien) }}
+                {{ form_row(form.Type) }}
+                {{ form_row(form.Technologie) }}
+
+                <div class="admin-form__actions">
+                    <button class="button button--admin-menu" type="submit">{{ is_edit|default(false) ? 'Enregistrer les modifications' : 'Ajouter le projet' }}</button>
+                    <a class="button button--logout" href="{{ path('app_admin_projets') }}">Annuler</a>
+                </div>
+            {{ form_end(form) }}
+        </section>
+    </main>
+{% endblock %}

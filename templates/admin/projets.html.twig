@@ -1,0 +1,59 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Projets - Administration{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/admin.css') }}">
+{% endblock %}
+
+{% block body %}
+    <main class="admin-page">
+        <section class="admin-page__content" aria-labelledby="admin-projects-title">
+            <p class="section__eyebrow">Back-office</p>
+            <h1 id="admin-projects-title">Projets</h1>
+
+            {% for message in app.flashes('success') %}
+                <div class="admin-alert admin-alert--success" role="status">{{ message }}</div>
+            {% endfor %}
+
+            <a class="button button--admin-menu" href="{{ path('app_admin_projets_new') }}">Ajouter un projet</a>
+
+            {% if projets is empty %}
+                <p>Aucun projet enregistré.</p>
+            {% else %}
+                <div class="admin-projects__grid">
+                    {% for projet in projets %}
+                        <article class="admin-projects__card">
+                            <img src="{{ asset(projet.image) }}" alt="{{ projet.titre }}">
+                            <div class="admin-projects__content">
+                                <h2>{{ projet.titre }}</h2>
+                                <p>{{ projet.description }}</p>
+                                <p>Projet personnel : {% if projet.type %}Oui{% else %}Non{% endif %} </p>
+
+                                <div class="admin-projects__technologies">
+                                    {% for technologie in projet.technologie %}
+                                        <span>{{ technologie.nom }}</span>
+                                    {% endfor %}
+                                </div>
+
+                                <a href="{{ projet.lien }}" target="_blank" rel="noopener noreferrer">Voir le dépôt</a>
+
+                                <div class="admin-card__actions">
+                                    <a class="admin-edit-button" href="{{ path('app_admin_projets_edit', {id: projet.id}) }}">Modifier</a>
+
+                                    <form method="post" action="{{ path('app_admin_projets_delete', {id: projet.id}) }}" onsubmit="return confirm('Supprimer ce projet ?');">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('delete-projet-' ~ projet.id) }}">
+                                        <button class="admin-delete-button" type="submit">Supprimer</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <a class="button button--secondary" href="{{ path('app_admin') }}">Retour à l’administration</a>
+        </section>
+    </main>
+{% endblock %}

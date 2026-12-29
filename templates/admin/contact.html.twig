@@ -13,6 +13,10 @@
             <p class="section__eyebrow">Back-office</p>
             <h1 id="contact-messages-title">Messages de contact</h1>
 
+            {% for message in app.flashes('success') %}
+                <div class="admin-alert admin-alert--success" role="status">{{ message }}</div>
+            {% endfor %}
+
             {% if messages is empty %}
                 <p>Aucun message reçu.</p>
             {% else %}
@@ -24,6 +28,10 @@
                                 <a href="mailto:{{ message.email }}">{{ message.email }}</a>
                             </header>
                             <p>{{ message.message|nl2br }}</p>
+                            <form method="post" action="{{ path('app_admin_contact_delete', {id: message.id}) }}" onsubmit="return confirm('Supprimer ce message ?');">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete-contact-' ~ message.id) }}">
+                                <button class="admin-delete-button" type="submit">Supprimer</button>
+                            </form>
                         </article>
                     {% endfor %}
                 </div>

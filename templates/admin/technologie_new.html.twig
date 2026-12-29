@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ is_edit|default(false) ? 'Modifier' : 'Ajouter' }} une technologie - Administration{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/admin.css') }}">
+{% endblock %}
+
+{% block body %}
+    <main class="admin-page">
+        <section class="admin-page__content admin-form-page" aria-labelledby="technologie-form-title">
+            <p class="section__eyebrow">Back-office</p>
+            <h1 id="technologie-form-title">{{ is_edit|default(false) ? 'Modifier la technologie' : 'Ajouter une technologie' }}</h1>
+
+            {{ form_start(form, {'attr': {'class': 'admin-form'}}) }}
+                {{ form_row(form.Nom) }}
+                {{ form_row(form.Description) }}
+
+                <div class="admin-form__actions">
+                    <button class="button button--admin-menu" type="submit">{{ is_edit|default(false) ? 'Enregistrer les modifications' : 'Ajouter la technologie' }}</button>
+                    <a class="button button--logout" href="{{ path('app_admin_technologies') }}">Annuler</a>
+                </div>
+            {{ form_end(form) }}
+        </section>
+    </main>
+{% endblock %}
